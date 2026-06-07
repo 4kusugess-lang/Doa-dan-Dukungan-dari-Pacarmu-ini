@@ -1,0 +1,539 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Lombanya Sayangku! 💖</title>
+    <!-- Menggunakan font Google yang imut dan aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-light: #fff0f3;
+            --pink-medium: #ffb3c1;
+            --pink-dark: #ff4d6d;
+            --text-dark: #590d22;
+            --text-muted: #800f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* EFEK PARTIKEL HATI & SAKURA */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* WIDGET UTAMA */
+        .card-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 90%;
+            max-width: 480px;
+            height: 620px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* SLIDES */
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateX(60px) scale(0.95);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            transform: translateX(-60px) scale(0.95);
+        }
+
+        /* ELEMEN GRAFIS */
+        .icon-circle {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #fff 0%, #ffe5ec 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.12);
+            font-size: 55px;
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tag-name {
+            display: inline-block;
+            background: #ffb3c1;
+            color: #590d22;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .quote-box {
+            background: rgba(255, 179, 193, 0.2);
+            border-left: 5px solid var(--pink-dark);
+            padding: 15px;
+            border-radius: 0 15px 15px 0;
+            margin-top: 15px;
+            font-style: italic;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        /* TOMBOL KONTROL */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-top: 1px solid rgba(255, 179, 193, 0.2);
+            background: rgba(255, 255, 255, 0.4);
+            z-index: 20;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--pink-dark);
+            width: 20px;
+        }
+
+        .btn {
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255, 77, 109, 0.25);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn:hover {
+            background: #e03a5c;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: transparent;
+            color: var(--text-muted);
+            box-shadow: none;
+            border: 2px solid #ffb3c1;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 179, 193, 0.1);
+        }
+
+        /* MUSIC FLOAT BUTTON */
+        .music-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--pink-medium);
+        }
+
+        .music-btn.playing {
+            animation: spin 4s linear infinite;
+            background: var(--pink-light);
+            border-color: var(--pink-dark);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* POPUP LEDAKAN CINTA */
+        .celebration {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+            animation: pop 0.8s ease-out forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Latar Belakang (Debussy - Clair de Lune Piano Instrumental) -->
+    <div class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</div>
+    <audio id="bgMusic" loop>
+        <!-- Kamu bisa mengganti URL di bawah ini dengan link lagu MP3 romantis favorit kalian berdua jika punya link langsungnya! -->
+        <source src="https://www.mfiles.co.uk/mp3-downloads/debussy-clair-de-lune-piano.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="particles-container" id="particles"></div>
+
+    <div class="card-container" id="card">
+        <div class="slides-wrapper">
+            
+            <!-- SLIDE 1: SAPAAN DAN SEMANGAT -->
+            <div class="slide active" id="slide-0">
+                <div class="icon-circle">👋</div>
+                <span class="tag-name">Hai Cantikku! 💕</span>
+                <h2>Semangat Lombanya!</h2>
+                <p>Hari ini adalah harimu! Aku di sini berdiri paling depan, siap memberikan dukungan dan cinta paling penuh buat kamu.</p>
+                <p style="margin-top: 15px; font-weight: 700; font-size: 1.15rem; color: var(--pink-dark);">Kamu pasti bisa! 🌸</p>
+            </div>
+
+            <!-- SLIDE 2: PESAN APRESIASI USAHA -->
+            <div class="slide" id="slide-1">
+                <div class="icon-circle">💪</div>
+                <span class="tag-name">I'm so proud of you! ✨</span>
+                <h2>Perjuangan Hebatmu</h2>
+                <p>Aku tahu betul seberapa keras kamu berlatih, lelahnya kamu mempersiapkan semua ini, dan dedikasi hebat yang kamu tunjukkan.</p>
+                <div class="quote-box">
+                    "Semua usaha, waktu, dan rasa lelah yang kamu lewati adalah bukti betapa tangguhnya kamu. Aku bangga banget!"
+                </div>
+            </div>
+
+            <!-- SLIDE 3: HARAPAN & DOA KEMENANGAN -->
+            <div class="slide" id="slide-2">
+                <div class="icon-circle">🏆</div>
+                <span class="tag-name">Wishes for You 🌟</span>
+                <h2>Semoga Menang!</h2>
+                <p>Aku berdoa semoga piala kemenangan dan hasil terbaik bisa kamu raih hari ini. Tunjukkan versi terbaik dirimu di depan sana!</p>
+                <p style="margin-top: 15px;">Semoga setiap detik usahamu hari ini berjalan lancar tanpa hambatan apapun.</p>
+            </div>
+
+            <!-- SLIDE 4: DOA KETENANGAN & KELANCARAN -->
+            <div class="slide" id="slide-3">
+                <div class="icon-circle">🤲</div>
+                <span class="tag-name">My Prayers 🕯️</span>
+                <h2>Doa Tulusku</h2>
+                <p>Semoga hatimu diberikan ketenangan yang luar biasa, pikiranmu jernih saat menjawab/tampil, dan selalu dilindungi sepanjang acara.</p>
+                <p style="margin-top: 15px; font-style: italic;">"Tenang ya sayang, jalani dengan senyuman. Aku selalu mendoakanmu dari sini."</p>
+            </div>
+
+            <!-- SLIDE 5: APAPUN HASILNYA KAMU TETAP HEBAT -->
+            <div class="slide" id="slide-4">
+                <div class="icon-circle">👑</div>
+                <span class="tag-name">Kamu Tetap Juaraku 💖</span>
+                <h2>Kamu Sudah Hebat!</h2>
+                <p>Ingat satu hal ini ya: Menang atau tidak hari ini, kamu sudah menjadi pemenang terbaik di mataku.</p>
+                <p style="margin-top: 10px; font-weight: 700;">Berani mencoba dan berdiri di sana saja sudah sangat membanggakan. Aku selalu ada untukmu!</p>
+                <p style="margin-top: 15px; color: var(--pink-dark); font-weight: 700; font-size: 1.2rem;">I LOVE YOU SO MUCH! 😘</p>
+            </div>
+
+        </div>
+
+        <!-- NAVIGASI BAWAH -->
+        <div class="controls">
+            <button class="btn btn-back" id="backBtn" onclick="prevSlide()" style="visibility: hidden;">Kembali</button>
+            <div class="dots" id="dots"></div>
+            <button class="btn" id="nextBtn" onclick="nextSlide()">Lanjut ✨</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dots');
+        const backBtn = document.getElementById('backBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        
+        let currentSlide = 0;
+
+        // Inisialisasi Dots secara dinamis
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.className = 'slide';
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            // Kontrol tombol visibilitas
+            backBtn.style.visibility = currentSlide === 0 ? 'hidden' : 'visible';
+            
+            if (currentSlide === slides.length - 1) {
+                nextBtn.innerHTML = "Selesai ❤️";
+            } else {
+                nextBtn.innerHTML = "Lanjut ✨";
+            }
+        }
+
+        function nextSlide() {
+            // Putar musik otomatis jika pertama kali lanjut dan musik belum diputar (opsional bypass interaksi user)
+            if (currentSlide === 0 && music.paused) {
+                toggleMusic();
+            }
+
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+                triggerBurst();
+            } else {
+                // Efek cinta jika slide terakhir ditekan selesai
+                for(let i=0; i<15; i++) {
+                    setTimeout(createLoveParticle, i * 100);
+                }
+                triggerBurst(true);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        // Efek Hati Berjatuhan di Background
+        function generateParticles() {
+            const container = document.getElementById('particles');
+            const types = ['❤️', '🌸', '💖', '✨', '💕'];
+            
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerText = types[Math.floor(Math.random() * types.length)];
+                
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.fontSize = `${Math.random() * 20 + 15}px`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                particle.style.animationDuration = `${Math.random() * 8 + 8}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Ledakan Partikel ketika slide berganti
+        function triggerBurst(big = false) {
+            const burst = document.createElement('div');
+            burst.className = 'celebration';
+            burst.style.left = '50%';
+            burst.style.top = '45%';
+            
+            const count = big ? 30 : 12;
+            const emojis = big ? ['❤️', '💖', '🏆', '🎉', '🌸'] : ['💖', '🌸'];
+
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.position = 'absolute';
+                p.style.fontSize = `${Math.random() * 15 + 15}px`;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = big ? Math.random() * 180 + 70 : Math.random() * 100 + 30;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                p.style.transition = 'all 0.8s cubic-bezier(0.1, 0.8, 0.3, 1)';
+                burst.appendChild(p);
+                
+                setTimeout(() => {
+                    p.style.transform = `translate(${x}px, ${y}px) scale(0)`;
+                    p.style.opacity = '0';
+                }, 20);
+            }
+            
+            document.getElementById('card').appendChild(burst);
+            setTimeout(() => burst.remove(), 900);
+        }
+
+        // Partikel Cinta Meluncur ke Atas (di Slide Akhir)
+        function createLoveParticle() {
+            const p = document.createElement('div');
+            p.innerText = '💖';
+            p.style.position = 'absolute';
+            p.style.left = `${Math.random() * 80 + 10}%`;
+            p.style.bottom = '0';
+            p.style.fontSize = '24px';
+            p.style.pointerEvents = 'none';
+            p.style.zIndex = '999';
+            p.style.transition = 'all 2s ease-out';
+            document.body.appendChild(p);
+            
+            setTimeout(() => {
+                p.style.transform = `translateY(-${window.innerHeight}px) scale(1.5) rotate(${Math.random() * 360}deg)`;
+                p.style.opacity = '0';
+            }, 50);
+            
+            setTimeout(() => p.remove(), 2100);
+        }
+
+        // Putar/Pause Musik Latar
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(() => {
+                    musicBtn.classList.add('playing');
+                }).catch((err) => {
+                    console.log("Autoplay dicegah oleh browser, membutuhkan interaksi user pertama kali.");
+                });
+            } else {
+                music.pause();
+                musicBtn.classList.remove('playing');
+            }
+        }
+
+        // Dukungan keyboard arah panah kanan-kiri
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        window.onload = () => {
+            generateParticles();
+        };
+    </script>
+</body>
+</html>
+
+```
+
